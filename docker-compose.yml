@@ -1,0 +1,119 @@
+services:
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mc_app
+    restart: unless-stopped
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+      - ./backend/storage:/var/www/html/storage
+    env_file: ./backend/.env
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mc_network
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: mc_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - app
+    networks:
+      - mc_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: mc_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: minecraft_hosting
+      MYSQL_USER: mcuser
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: rootsecret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - mc_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: mc_redis
+    restart: unless-stopped
+    command: redis-server --requirepass redissecret
+    volumes:
+      - redis_data:/data
+    networks:
+      - mc_network
+
+  queue:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mc_queue
+    restart: unless-stopped
+    command: php artisan queue:work --queue=provisioning,default --tries=4 --sleep=3 --timeout=120
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+    env_file: ./backend/.env
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mc_network
+
+  scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mc_scheduler
+    restart: unless-stopped
+    command: sh -c "while true; do php artisan schedule:run --no-interaction; sleep 60; done"
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+    env_file: ./backend/.env
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mc_network
+
+  frontend:
+    image: node:20-alpine
+    container_name: mc_frontend
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_TARGET=http://nginx:80
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - nginx
+    networks:
+      - mc_network
+
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  mc_network:
+    driver: bridge
