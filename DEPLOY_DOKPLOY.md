@@ -100,7 +100,7 @@ Dokploy menggunakan **Traefik** secara bawaan untuk mengelola SSL (HTTPS) dan Ro
 1. Di tab **Domains** pada Service Compose Dokploy:
 2. Klik **Add Domain**:
    - **Host**: `hosting.domainanda.com`
-   - **Service Name**: Pilih container Nginx (`mc_nginx` atau `nginx`)
+   - **Service Name**: Pilih container Frontend (`mc_frontend` atau `frontend`)
    - **Container Port**: `80`
    - **HTTPS / SSL**: Centang **Enable HTTPS / LetsEncrypt** untuk SSL Otomatis.
 
