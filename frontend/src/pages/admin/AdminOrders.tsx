@@ -1,6 +1,6 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { RefreshCw, XCircle, Eye } from 'lucide-react'
+import { RefreshCw, XCircle } from 'lucide-react'
 import { adminApi } from '@/lib/api'
 import { StatusBadge } from '@/components/ui/Badge'
 import { PageSpinner } from '@/components/ui/Spinner'

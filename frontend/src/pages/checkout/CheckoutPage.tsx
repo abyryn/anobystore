@@ -9,9 +9,8 @@ import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import Select from '@/components/ui/Select'
 import { PageSpinner } from '@/components/ui/Spinner'
-import { formatRupiah } from '@/lib/utils'
 import { ToastProvider, useToast } from '@/components/ui/Toast'
-import { ShoppingCart, Server, User } from 'lucide-react'
+import { ShoppingCart, Server } from 'lucide-react'
 
 const schema = z.object({
   server_name:       z.string().min(3, 'Server name must be at least 3 characters').max(100),

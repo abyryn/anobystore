@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom'
 import {
   LayoutDashboard, Server, ShoppingCart, Bell,
-  Menu, X, Zap, LogOut, ChevronRight, Settings,
+  Menu, Zap, LogOut, ChevronRight, Settings,
 } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { authApi } from '@/lib/api'

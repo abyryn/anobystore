@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { PauseCircle, PlayCircle, Trash2, RefreshCw, ExternalLink } from 'lucide-react'
+import { PauseCircle, PlayCircle, Trash2, RefreshCw } from 'lucide-react'
 import { adminApi } from '@/lib/api'
 import { StatusBadge } from '@/components/ui/Badge'
 import { PageSpinner } from '@/components/ui/Spinner'

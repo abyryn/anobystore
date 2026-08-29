@@ -1,4 +1,4 @@
-﻿import { useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { Server, ShoppingCart, Bell, AlertTriangle } from 'lucide-react'
 import { serverApi, orderApi, notificationApi } from '@/lib/api'
@@ -6,7 +6,7 @@ import { useAuthStore } from '@/store/authStore'
 import type { Server as ServerType, Order, Notification } from '@/types'
 import { StatusBadge } from '@/components/ui/Badge'
 import { PageSpinner } from '@/components/ui/Spinner'
-import { formatDate, timeUntil } from '@/lib/utils'
+import { timeUntil } from '@/lib/utils'
 import Button from '@/components/ui/Button'
 
 export default function DashboardHome() {

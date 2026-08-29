@@ -2,12 +2,11 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   Zap, Shield, Clock, Cpu, HardDrive, Globe,
-  ChevronRight, Star, Server, Users, Check, ArrowRight,
+  ChevronRight, Star, Server, Check, ArrowRight,
 } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { productApi } from '@/lib/api'
 import type { Product } from '@/types'
-import { formatRupiah } from '@/lib/utils'
 
 const features = [
   { icon: Zap,       title: 'Instant Deployment',   desc: 'Server ready in under 60 seconds after payment confirmation.' },

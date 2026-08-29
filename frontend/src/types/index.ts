@@ -26,7 +26,14 @@ export interface Product {
   backup_limit: number
   database_limit: number
   allocation_limit: number
+  node_id?: number | null
+  nest_id?: number | null
+  egg_id?: number | null
+  docker_image?: string | null
+  startup_command?: string | null
+  environment_variables?: Record<string, unknown> | null
   features: string[]
+  is_active?: boolean
   is_featured: boolean
   sort_order: number
   node: { location: string; fqdn: string } | null
